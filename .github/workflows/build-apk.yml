@@ -36,22 +36,17 @@ jobs:
 
       - name: Extract project
         run: |
-          ls -la
           unzip -q KOVROV_Student_City_Cloud_Build.zip -d .
           ls -la
 
-      - name: Make gradlew executable
-        working-directory: KOVROV_Student_City_Android
-        run: |
-          if [ -f gradlew ]; then chmod +x gradlew; else echo "gradlew not found"; ls -la; fi
-
       - name: Build APK
         working-directory: KOVROV_Student_City_Android
-        run: |
-          if [ -f gradlew ]; then ./gradlew :app:assembleDebug --no-daemon --stacktrace; else echo "gradlew not found"; ls -la; fi
+        run: gradle assembleDebug --no-daemon --stacktrace
 
-      - name: Upload APK
+      - name: Find and Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: KOVROV-Student-City-APK
-          path: KOVROV_Student_City_Android/app/build/outputs/apk/debug/*.apk
+          path: |
+            KOVROV_Student_City_Android/app/build/outputs/apk/**/*.apk
+            **/*.apk
