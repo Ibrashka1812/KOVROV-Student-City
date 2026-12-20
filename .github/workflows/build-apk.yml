@@ -44,6 +44,8 @@ jobs:
 
       - name: Build APK
         working-directory: KOVROV_Student_City_Android
+        env:
+          GRADLE_OPTS: -Dorg.gradle.jvmargs="-XX:MaxMetaspaceSize=1g"
         run: |
           if [ -f gradlew ]; then
             chmod +x gradlew
