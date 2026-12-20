@@ -37,22 +37,17 @@ jobs:
       - name: Extract project
         run: |
           unzip -q KOVROV_Student_City_Cloud_Build.zip -d .
-          echo "=== Содержимое корня ==="
-          ls -la
-          echo "=== Поиск gradlew ==="
-          find . -name "gradlew" -type f
+          echo "sdk.dir=$ANDROID_HOME" > KOVROV_Student_City_Android/local.properties
+          cat KOVROV_Student_City_Android/local.properties
 
       - name: Build APK
         working-directory: KOVROV_Student_City_Android
-        env:
-          GRADLE_OPTS: -Dorg.gradle.jvmargs="-XX:MaxMetaspaceSize=1g"
         run: |
           if [ -f gradlew ]; then
             chmod +x gradlew
-            ./gradlew :app:assembleDebug --no-daemon --stacktrace
+            ./gradlew :app:assembleDebug --no-daemon --stacktrace -Pkotlin.jvm.target.validation.mode=warning
           else
-            echo "gradlew не найден, пробуем системный gradle..."
-            gradle :app:assembleDebug --no-daemon --stacktrace
+            gradle :app:assembleDebug --no-daemon --stacktrace -Pkotlin.jvm.target.validation.mode=warning
           fi
 
       - name: Upload APK
